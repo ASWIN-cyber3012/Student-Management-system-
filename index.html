@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Management System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Student register</h1>
+<p class="sub">Add students, track their marks and find anyone in seconds.</p>
+
+<section class="stats" aria-label="Summary">
+<div class="stat"><b id="sTotal">0</b><span>Students</span></div>
+<div class="stat"><b id="sAvg">–</b><span>Average marks</span></div>
+<div class="stat"><b id="sTop">–</b><span>Top scorer</span></div>
+<div class="stat"><b id="sClasses">0</b><span>Classes</span></div>
+</section>
+
+<section class="panel">
+<h2 id="formTitle">Add a student</h2>
+<form id="f" autocomplete="off">
+<label>Roll number<input id="roll" required maxlength="12"></label>
+<label>Full name<input id="name" required maxlength="60"></label>
+<label>Class<input id="cls" required maxlength="12" placeholder="e.g. 10-A"></label>
+<label>Email<input id="email" type="email"></label>
+<label>Phone<input id="phone" type="tel" maxlength="15"></label>
+<label>Marks (0–100)<input id="marks" type="number" min="0" max="100" required></label>
+<div class="btns"><button type="submit" id="saveBtn">Add student</button><button type="button" class="ghost" id="cancelBtn" hidden>Cancel</button></div>
+<p id="msg" role="alert"></p>
+</form>
+</section>
+
+<section class="panel">
+<div class="tools">
+<input id="q" type="search" placeholder="Search by name, roll number or email" aria-label="Search students">
+<select id="clsFilter" aria-label="Filter by class"><option value="">All classes</option></select>
+</div>
+<div class="wrap">
+<table>
+<thead><tr>
+<th data-k="roll">Roll</th><th data-k="name">Name</th><th data-k="cls">Class</th><th data-k="email">Contact</th><th data-k="marks">Marks</th><th>Grade</th><th></th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
